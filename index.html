@@ -207,6 +207,59 @@ h1,h2,h3{font-family:'Alfa Slab One',serif;font-weight:400;letter-spacing:.5px;l
 .bio-x{position:absolute;top:16px;right:14px;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(7,13,38,.6);color:#fff;font-size:18px;cursor:pointer;z-index:2}
 .bio-x:hover{background:#fff;color:var(--red)}
 
+
+/* ADVENT CALENDAR */
+.advent{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:980px;margin:0 auto;perspective:1200px}
+.door{position:relative;aspect-ratio:1/1.12;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d}
+.door .in{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff8e1,#f3d27a 75%);box-shadow:inset 0 0 0 2px rgba(0,0,0,.1),inset 0 6px 18px rgba(0,0,0,.25)}
+.door .in .e{font-size:clamp(26px,5vw,40px);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.door .in small{position:absolute;bottom:6px;left:0;right:0;font:800 10px Outfit;color:#6b0717;letter-spacing:.5px}
+.door .lid{position:absolute;inset:0;border-radius:16px;transform-origin:left center;transition:transform .9s cubic-bezier(.3,1.3,.5,1),box-shadow .3s;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:2px solid rgba(247,201,72,.75);box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.door .lid b{font:400 clamp(26px,5vw,44px) 'Alfa Slab One';color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.door .lid i{position:absolute;top:6px;right:8px;font-style:normal;font-size:13px;opacity:.85}
+.door .lid:after{content:"";position:absolute;right:8px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gold)}
+.door.c1 .lid{background:linear-gradient(150deg,#e3263f,#7a0a1c)}
+.door.c2 .lid{background:linear-gradient(150deg,#1f8a5a,#0b3d27)}
+.door.c3 .lid{background:linear-gradient(150deg,#2a4fd0,#0e1b4d)}
+.door.c0 .lid{background:linear-gradient(150deg,#b8860b,#6b4a00)}
+.door:hover .lid{transform:rotateY(-14deg)}
+.door.open .lid{transform:rotateY(-108deg);box-shadow:none}
+.door.today .lid{animation:glowdoor 1.6s infinite alternate}
+@keyframes glowdoor{to{box-shadow:0 0 0 3px #fff,0 0 30px rgba(247,201,72,.9)}}
+.door.locked .lid b{opacity:.75}
+.door.locked:hover .lid{transform:none}
+.door.shake .lid{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.adv-toast{position:fixed;left:50%;bottom:24px;z-index:120;transform:translate(-50%,30px);opacity:0;transition:.35s;background:rgba(7,13,38,.95);border:1px solid var(--gold);color:#fff;font-weight:700;padding:12px 18px;border-radius:99px;pointer-events:none;white-space:nowrap}
+.adv-toast.on{opacity:1;transform:translate(-50%,0)}
+.adv-legend{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:13px;font-weight:700}
+.adv-legend span{padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(7,13,38,.5)}
+@media (max-width:720px){.advent{grid-template-columns:repeat(4,1fr);gap:9px}}
+/* ad card */
+.ad-back{position:fixed;inset:0;z-index:115;display:grid;place-items:center;padding:16px;background:rgba(4,8,32,.65);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .3s}
+.ad-back.on{opacity:1;pointer-events:auto}
+.ad-card{position:relative;width:min(440px,100%);max-height:90vh;overflow:auto;border-radius:30px;padding:0 0 22px;text-align:center;color:#fff;border:3px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.6) rotate(-6deg);transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.ad-back.on .ad-card{transform:none}
+.ad-card.xmas{background:linear-gradient(165deg,#c8102e,#5a0614)}
+.ad-card.s70{background:linear-gradient(165deg,#d9661f,#5a2a0e)}
+.ad-card.s80{background:linear-gradient(165deg,#7b2ff7,#2a0a5e)}
+.ad-top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 0}
+.ad-day{font:400 15px 'Alfa Slab One';background:rgba(0,0,0,.3);padding:6px 12px;border-radius:99px}
+.ad-x{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(0,0,0,.3);color:#fff;font-size:17px;cursor:pointer}
+.ad-hero{position:relative;height:200px;display:grid;place-items:center;margin:8px 0}
+.ad-hero .burst{position:absolute;width:190px;height:190px;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.22) 0 10deg,transparent 10deg 30deg);background-size:100% 100%;animation:spin 14s linear infinite;-webkit-mask:radial-gradient(circle,#000 55%,transparent 72%);mask:radial-gradient(circle,#000 55%,transparent 72%)}
+.ad-hero .glow{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,150,.6),transparent 70%)}
+.ad-hero .em{position:relative;font-size:96px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.ad-brand{display:inline-block;font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;background:#fff;color:#2a0a10;padding:5px 12px;border-radius:99px}
+.ad-card h3{font-size:clamp(24px,6vw,30px);margin:12px 18px 6px;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.ad-name{font-weight:700;color:#ffe9b0;margin:0 18px;font-size:15px}
+.ad-copy{margin:12px 22px 0;font-size:16px;line-height:1.55;color:#fff7ee}
+.ad-price{display:inline-block;margin-top:14px;font:400 34px 'Alfa Slab One';color:var(--gold2);text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.ad-cta{margin-top:12px}
+.ad-note{display:block;margin-top:10px;font-size:12px;color:rgba(255,255,255,.75)}
+
 /* SECTIONS with shaped gradient transitions */
 .sec{position:relative;padding:90px 0 110px}
 .sec .wave{position:absolute;left:0;width:100%;height:110px;display:block;pointer-events:none}
@@ -398,6 +451,7 @@ footer .wave.top{position:absolute;top:-99px;left:0;width:100%;height:100px}
   <a class="brand" href="#top"><img id="navLogo" src="assets/logo-180.jpg" width="46" height="46" alt="That Christmas Channel logo"><span>That<b>Christmas</b>Channel</span></a>
   <ul id="menu">
     <li><a href="#countdown">Countdown</a></li>
+    <li><a href="#advent">Advent</a></li>
     <li><a href="#tracker">Santa Tracker</a></li>
     <li><a href="#hosts">Hosts</a></li>
     <li><a href="#listen">How To Listen</a></li>
@@ -450,6 +504,15 @@ footer .wave.top{position:absolute;top:-99px;left:0;width:100%;height:100px}
       <div class="cd"><div class="box"><div class="num" id="cdS">00</div><div class="lbl">Seconds</div></div></div>
     </div>
     <div class="merry" id="merry">Merry Christmas! 🎄</div>
+  </div>
+</section>
+
+<section class="sec sec-pine" id="advent">
+  <svg class="wave top" viewBox="0 0 1440 110" preserveAspectRatio="none"><defs><linearGradient id="w9" x1="0" x2="1"><stop offset="0" stop-color="#093a26" stop-opacity=".86"/><stop offset=".5" stop-color="#11704a" stop-opacity=".86"/><stop offset="1" stop-color="#093a26" stop-opacity=".86"/></linearGradient></defs><path fill="url(#w9)" d="M0,65 C200,20 380,15 560,50 C760,90 900,100 1100,65 C1260,38 1360,40 1440,55 L1440,110 L0,110 Z"/></svg>
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kick">24 days of surprises</div><h2>Emporium Advent Calendar</h2><p>Open a new door every day in December to discover a different gift from our Emporium.</p></div>
+    <div class="advent reveal" id="adventGrid"></div>
+    <div class="adv-legend reveal"><span>🎄 That Christmas Channel</span><span>🕺 That 70's Channel</span><span>📼 That 80's Channel</span></div>
   </div>
 </section>
 
@@ -566,10 +629,12 @@ footer .wave.top{position:absolute;top:-99px;left:0;width:100%;height:100px}
     <div><h4>Listen</h4><a href="https://player.live365.com/a37180?1" data-player>Live365</a><a href="http://tunein.com/radio/That-Christmas-Channel-s220466">TuneIn</a><a href="https://onlineradiobox.com/us/thatchristmaschannel/">International</a><a href="https://thatchristmaschannel.com/news/">News</a><a href="https://thatchristmaschannel.com/about-us/#newsletter">Newsletter</a></div>
     <div><h4>Follow</h4><a href="https://www.facebook.com/That-Christmas-Channel-243894509007889/">Facebook</a><a href="https://www.instagram.com/thatchristmaschannel/">Instagram</a><a href="https://thatchristmaschannel.com/feedback">Contact</a><a href="https://thatchristmaschannel.com/privacy">Privacy</a><a href="https://thatchristmaschannel.com/privacy-policy-2">Cookies</a></div>
   </div>
-  <div class="wrap copy">©2026 Boss Radio Networks / BBR Productions, Inc. All rights reserved.<br><button class="btn btn-gold install-btn" type="button" style="margin:16px 0 8px">📲 Get the That Christmas Channel App</button><br><span style="opacity:.6;font-size:11px">Version 2026.11.07-1410</span></div>
+  <div class="wrap copy">©2026 Boss Radio Networks / BBR Productions, Inc. All rights reserved.<br><button class="btn btn-gold install-btn" type="button" style="margin:16px 0 8px">📲 Get the That Christmas Channel App</button><br><span style="opacity:.6;font-size:11px">Version 2026.12.02-1320</span></div>
 </footer>
 
 <div class="pl-back" id="plBack"></div>
+<div class="ad-back" id="adModal" aria-hidden="true"><div class="ad-card" id="adCard" role="dialog" aria-modal="true" aria-labelledby="adHead"></div></div>
+<div class="adv-toast" id="advToast"></div>
 <div class="bio-back" id="bioModal" aria-hidden="true">
   <div class="bio-card" role="dialog" aria-modal="true" aria-labelledby="bioName">
     <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -977,6 +1042,42 @@ function renderHosts(which){
 $$('.tabs .tab').forEach(b=>b.onclick=()=>{$$('.tabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderHosts(b.dataset.days)});
 if(live.group==='sun'){$$('.tabs .tab')[1].click()}else renderHosts('week');
 
+
+
+/* ---------- EMPORIUM ADVENT CALENDAR ---------- */
+(function(){
+  const ADV=[{"b": "xmas", "n": "That Christmas Channel - Men's T-Shirt", "p": "$16.99", "e": "👕", "h": "Wear the Merry", "c": "Rep the station that plays Christmas 365 days a year. Perfect for tree lots, cookie swaps and singing along way too loud.", "u": "https://emporium.myspreadshop.com/that+christmas+channel-A61771f2cb51f9073fd2501c8?productType=210&sellable=orgp21exqmTJ95388r0B-210-7&appearance=1"}, {"b": "xmas", "n": "That Christmas Channel - Contrast Coffee Mug", "p": "$13.49", "e": "☕", "h": "Cocoa Has Entered the Chat", "c": "Hot cocoa, eggnog latte or plain old coffee. Every sip comes with a side of jingle.", "u": "https://emporium.myspreadshop.com/that+christmas+channel-A61771f2cb51f9073fd2501c8?productType=268&sellable=orgp21exqmTJ95388r0B-268-32&appearance=544"}, {"b": "xmas", "n": "That Christmas Channel - Sticker Size S (4\"x 4\")", "p": "$1.49", "e": "✨", "h": "Stick It to the Grinch", "c": "Slap some cheer on your laptop, water bottle or the office fridge. The cheapest gift on Santa's list!", "u": "https://emporium.myspreadshop.com/that+christmas+channel-A61771f2cb51f9073fd2501c8?productType=1459&sellable=orgp21exqmTJ95388r0B-1459-215&appearance=842"}, {"b": "xmas", "n": "That Christmas Channel - Women's T-Shirt", "p": "$16.99", "e": "👚", "h": "Sleigh All Day", "c": "Holiday parties, gift runs and couch marathons of Christmas movies. Pair it with cocoa and you're set.", "u": "https://emporium.myspreadshop.com/that+christmas+channel-A61771f2cb51f9073fd2501c8?productType=347&sellable=orgp21exqmTJ95388r0B-347-8&appearance=1"}, {"b": "70s", "n": "That 70's Channel - Jersey Beanie", "p": "$14.99", "e": "🧶", "h": "Keep Your Groove Warm", "c": "Frosty mornings call for a groovy noggin. Toss it on and head out caroling in style.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=1089&sellable=74N9EjkokQTrblklNYDo-1089-36&appearance=2"}, {"b": "80s", "n": "That 80's Channel - Unisex Tie Dye T-Shirt", "p": "$20.49", "e": "🌈", "h": "Totally Tubular Tidings", "c": "Who says Christmas can't be radical? A swirl of color for the most excellent person on your list.", "u": "https://emporium.myspreadshop.com/that+80s+channel-A667445a7fd578546ea1ac083?productType=491&sellable=40YdMnlvElFm0va9d4b7-491-8&appearance=1121"}, {"b": "70s", "n": "That 70's Channel - Unisex Crewneck Sweatshirt", "p": "$22.99", "e": "🧥", "h": "Ugly Sweater? Make It Groovy", "c": "Skip the itchy knit. This crewneck turns any holiday party into a disco.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=512&sellable=74N9EjkokQTrblklNYDo-512-27&appearance=2"}, {"b": "80s", "n": "That 80's Channel - Camper Mug", "p": "$15.99", "e": "🏕️", "h": "Roast Marshmallows, Not Your Mood", "c": "A camper mug made for fireside cocoa, cabin weekends and Christmas-morning coffee.", "u": "https://emporium.myspreadshop.com/that+80s+channel-A667445a7fd578546ea1ac083?productType=1313&sellable=40YdMnlvElFm0va9d4b7-1313-32&appearance=1"}, {"b": "70s", "n": "That 70's Channel - Snapback Baseball Cap", "p": "$17.49", "e": "🧢", "h": "Cap Off the Season", "c": "A snapback for the dad who still says \"far out.\" Wrap it up and watch him grin.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=803&sellable=74N9EjkokQTrblklNYDo-803-34&appearance=440"}, {"b": "80s", "n": "That 80's Channel - Adjustable Apron", "p": "$16.99", "e": "🍪", "h": "Bake It Like It's 1985", "c": "Cookie day is serious business. Gear up, crank the Christmas tunes, and frost like a legend.", "u": "https://emporium.myspreadshop.com/that+80s+channel-A667445a7fd578546ea1ac083?productType=1186&sellable=40YdMnlvElFm0va9d4b7-1186-35&appearance=1"}, {"b": "70s", "n": "That 70's Channel - Women's Hoodie", "p": "$29.49", "e": "🧣", "h": "Cozy Is a Lifestyle", "c": "Snowfall, string lights and this hoodie. That's the whole plan.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=405&sellable=74N9EjkokQTrblklNYDo-405-23&appearance=2"}, {"b": "80s", "n": "That 80's Channel - 20 oz Water Bottle", "p": "$16.99", "e": "💧", "h": "Hydrate Between Cookies", "c": "All that singing along gets thirsty. Stay hydrated, stay merry.", "u": "https://emporium.myspreadshop.com/that+80s+channel-A667445a7fd578546ea1ac083?productType=757&sellable=40YdMnlvElFm0va9d4b7-757-39&appearance=1"}, {"b": "70s", "n": "That 70's Channel - Buttons large 2.2'' (5-pack)", "p": "$6.49", "e": "🔘", "h": "Five Little Stocking Stuffers", "c": "Pin them on jackets, backpacks or the tree skirt. Five buttons, one tiny price.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=125&sellable=74N9EjkokQTrblklNYDo-125-40&appearance=1"}, {"b": "80s", "n": "That 80's Channel - Patch Beanie", "p": "$14.99", "e": "❄️", "h": "Brain Freeze Protection", "c": "Rad on the outside, toasty on the inside. Your ears will thank you.", "u": "https://emporium.myspreadshop.com/that+80s+channel-A667445a7fd578546ea1ac083?productType=2417&sellable=40YdMnlvElFm0va9d4b7-2417-36&appearance=1024"}, {"b": "70s", "n": "That 70's Channel - Kid's T-Shirt", "p": "$14.49", "e": "🧒", "h": "Mini Elves Welcome", "c": "Little listeners need merch too. Perfect for Christmas-morning photos.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=48&sellable=74N9EjkokQTrblklNYDo-48-9&appearance=2"}, {"b": "80s", "n": "That 80's Channel - Adult Tie Dye Hoodie", "p": "$33.99", "e": "🎆", "h": "Neon Lights & Holiday Nights", "c": "A tie-dye hoodie as bright as the house that goes all-out on lights.", "u": "https://emporium.myspreadshop.com/that+80s+channel-A667445a7fd578546ea1ac083?productType=3199&sellable=40YdMnlvElFm0va9d4b7-3199-22&appearance=1121"}, {"b": "70s", "n": "That 70's Channel - Square Magnet", "p": "$4.99", "e": "🧲", "h": "Stick Around for Christmas", "c": "Hold up the kids' art, the cookie recipe, or Santa's naughty list.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=1596&sellable=74N9EjkokQTrblklNYDo-1596-217&appearance=1"}, {"b": "80s", "n": "That 80's Channel - Trucker Hat", "p": "$14.99", "e": "🚚", "h": "Hauling the Holiday Hits", "c": "Pick up the tree, deliver the presents, look awesome doing it.", "u": "https://emporium.myspreadshop.com/that+80s+channel-A667445a7fd578546ea1ac083?productType=1040&sellable=40YdMnlvElFm0va9d4b7-1040-34&appearance=587"}, {"b": "70s", "n": "That 70's Channel - Eco-Friendly Cotton Tote", "p": "$13.49", "e": "👜", "h": "Carry the Cheer", "c": "Gift runs, cookie deliveries and last-minute stocking stuffers, all in one bag.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=378&sellable=74N9EjkokQTrblklNYDo-378-33&appearance=2"}, {"b": "80s", "n": "That 80's Channel - Unisex Baseball T-Shirt", "p": "$23.49", "e": "⚾", "h": "Home Run for the Holidays", "c": "A classic raglan for the sports fan who also secretly loves Christmas music.", "u": "https://emporium.myspreadshop.com/that+80s+channel-A667445a7fd578546ea1ac083?productType=951&sellable=40YdMnlvElFm0va9d4b7-951-19&appearance=739"}, {"b": "70s", "n": "That 70's Channel - Mouse pad Horizontal", "p": "$10.99", "e": "🖱️", "h": "Click Your Way to Christmas", "c": "For everyone stuck at a desk till the holiday break. Stream the station, sneak some cheer.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=993&sellable=74N9EjkokQTrblklNYDo-993-43&appearance=1"}, {"b": "70s", "n": "That 70's Channel - Heavyweight Unisex Hoodie by Gildan", "p": "$29.99", "e": "🔥", "h": "Baby, It's Cold Outside", "c": "A heavyweight hoodie for frosty nights and early-morning present peeking.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=1359&sellable=74N9EjkokQTrblklNYDo-1359-22&appearance=231"}, {"b": "80s", "n": "That 80's Channel - Bucket Hat", "p": "$15.99", "e": "🎩", "h": "Fresh Prince of the Holidays", "c": "Bring the party to the family gathering. Bonus points for wearing it to dinner.", "u": "https://emporium.myspreadshop.com/that+80s+channel-A667445a7fd578546ea1ac083?productType=1462&sellable=40YdMnlvElFm0va9d4b7-1462-36&appearance=2"}, {"b": "70s", "n": "That 70's Channel - Recycled Duffel Bag", "p": "$16.99", "e": "🧳", "h": "Over the River & Through the Woods", "c": "Pack it for the trip to Grandma's. Leave room for leftovers.", "u": "https://emporium.myspreadshop.com/that+70s+channel+the+emporium-A5e8c4c68f937642628613733?productType=636&sellable=74N9EjkokQTrblklNYDo-636-33&appearance=2"}];
+  const BR={xmas:['xmas','🎄 That Christmas Channel'],'70s':['s70','🕺 That 70\'s Channel'],'80s':['s80','📼 That 80\'s Channel']};
+  const ORDER=[7,18,3,22,11,1,15,9,24,5,13,20,2,17,10,23,6,14,19,4,12,21,8,16];
+  const demo=/[?&]advent=all/.test(location.search);
+  const now=new Date(),m=now.getMonth(),d=now.getDate();
+  const unlocked=day=>demo||(m===11&&day<=d)||(m===0&&d<=6);
+  const opened=new Set(store.get('advOpened',[]));
+  const grid=$('#adventGrid'),modal=$('#adModal'),card=$('#adCard');
+  grid.innerHTML=ORDER.map(n=>{const it=ADV[n-1],ok=unlocked(n),isToday=m===11&&n===d;
+    return `<button class="door c${n%4}${opened.has(n)&&ok?' open':''}${ok?'':' locked'}${isToday&&!opened.has(n)?' today':''}" data-day="${n}" aria-label="Day ${n}${ok?'':' (locked)'}">
+      <span class="in"><span class="e">${it.e}</span><small>DAY ${n}</small></span>
+      <span class="lid"><b>${n}</b><i>${ok?(isToday?'⭐':'❄'):'🔒'}</i></span></button>`}).join('');
+  let tt;function toast(msg){const t=$('#advToast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+  function show(n){const it=ADV[n-1],b=BR[it.b];
+    card.className='ad-card '+b[0];
+    card.innerHTML=`<div class="ad-top"><span class="ad-day">Day ${n} of 24</span><button class="ad-x" aria-label="Close">✕</button></div>
+      <div class="ad-hero"><span class="burst"></span><span class="glow"></span><span class="em">${it.e}</span></div>
+      <span class="ad-brand">${b[1]}</span><h3 id="adHead">${it.h}</h3><div class="ad-name">${it.n}</div>
+      <p class="ad-copy">${it.c}</p><div class="ad-price">${it.p}</div>
+      <div class="ad-cta"><a class="btn btn-gold" href="${it.u}" target="_blank" rel="noopener">🎁 Shop It in the Emporium</a></div>
+      <span class="ad-note">Come back tomorrow for a new door!</span>`;
+    card.querySelector('.ad-x').onclick=close;
+    modal.classList.add('on');modal.setAttribute('aria-hidden','false');
+    [784,988,1319].forEach((f,i)=>setTimeout(()=>chime(f,.35),i*110));}
+  function close(){modal.classList.remove('on');modal.setAttribute('aria-hidden','true')}
+  modal.addEventListener('click',e=>{if(e.target===modal)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))close()});
+  grid.addEventListener('click',e=>{const door=e.target.closest('.door');if(!door)return;const n=+door.dataset.day;
+    if(!unlocked(n)){door.classList.remove('shake');void door.offsetWidth;door.classList.add('shake');chime(220,.25,'triangle',.06);
+      toast(m===11?`🔒 No peeking! Day ${n} opens Dec ${n}.`:'🎄 The calendar opens December 1!');return}
+    if(!door.classList.contains('open')){door.classList.add('open');door.classList.remove('today');opened.add(n);store.set('advOpened',[...opened]);setTimeout(()=>show(n),650)}else show(n)});
+})();
 
 /* ---------- HOST BIO POP-UP ---------- */
 (function(){
