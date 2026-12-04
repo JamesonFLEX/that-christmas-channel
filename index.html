@@ -258,6 +258,8 @@ h1,h2,h3{font-family:'Alfa Slab One',serif;font-weight:400;letter-spacing:.5px;l
 .qz-verdict{font:400 clamp(26px,7vw,34px) 'Alfa Slab One';margin:6px 18px 0;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .qz-verdict small{display:block;font:500 15px Outfit;color:#fff3d6;margin-top:4px;text-shadow:none}
 .qz-verdict.win{color:var(--gold2)}
+.gift-idea{margin:14px 20px 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.95);color:var(--berry);font:400 18px 'Alfa Slab One'}
+.gift-idea small{display:block;font:600 13px Outfit;color:#56608a;margin-top:2px}
 .qz-coupon{margin:16px 20px 0;padding:14px;border-radius:16px;background:#fff;color:var(--ink);border:2px dashed var(--red);display:grid;gap:8px;justify-items:center}
 .qz-coupon small{font-weight:700;color:#56608a}
 .qz-coupon code{font:400 26px 'Alfa Slab One';color:var(--red);letter-spacing:2px}
@@ -577,7 +579,7 @@ footer .wave.top{position:absolute;top:-99px;left:0;width:100%;height:100px}
 <section class="sec sec-pine" id="advent">
   <svg class="wave top" viewBox="0 0 1440 110" preserveAspectRatio="none"><defs><linearGradient id="w9" x1="0" x2="1"><stop offset="0" stop-color="#093a26" stop-opacity=".86"/><stop offset=".5" stop-color="#11704a" stop-opacity=".86"/><stop offset="1" stop-color="#093a26" stop-opacity=".86"/></linearGradient></defs><path fill="url(#w9)" d="M0,65 C200,20 380,15 560,50 C760,90 900,100 1100,65 C1260,38 1360,40 1440,55 L1440,110 L0,110 Z"/></svg>
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kick">Name that artist</div><h2>Emporium Advent Calendar</h2><p>A new door every day in December. Name the artist behind each Christmas classic to unlock a gift from our Emporium.</p></div>
+    <div class="sec-head reveal"><div class="kick">Name that artist</div><h2>Emporium Advent Calendar</h2><p>A new door every day in December. Name the artist behind each Christmas classic, then discover a Christmas gift idea from our Emporium for someone on your list.</p></div>
     <div class="advent reveal" id="adventGrid"></div>
     <p class="adv-score" id="advScore"></p>
     <div class="adv-legend reveal"><span>🎄 That Christmas Channel</span><span>🕺 That 70's Channel</span><span>📼 That 80's Channel</span></div>
@@ -697,7 +699,7 @@ footer .wave.top{position:absolute;top:-99px;left:0;width:100%;height:100px}
     <div><h4>Listen</h4><a href="https://player.live365.com/a37180?1" data-player>Live365</a><a href="http://tunein.com/radio/That-Christmas-Channel-s220466">TuneIn</a><a href="https://onlineradiobox.com/us/thatchristmaschannel/">International</a><a href="https://thatchristmaschannel.com/news/">News</a><a href="https://thatchristmaschannel.com/about-us/#newsletter">Newsletter</a></div>
     <div><h4>Follow</h4><a href="https://www.facebook.com/243894509007889">Facebook</a><a href="https://www.instagram.com/thatchristmaschannel/">Instagram</a><a href="https://thatchristmaschannel.com/feedback">Contact</a><a href="https://thatchristmaschannel.com/privacy">Privacy</a><a href="https://thatchristmaschannel.com/privacy-policy-2">Cookies</a></div>
   </div>
-  <div class="wrap copy">©2026 Boss Radio Networks / BBR Productions, Inc. All rights reserved.<br><button class="btn btn-gold install-btn" type="button" style="margin:16px 0 8px">📲 Get the That Christmas Channel App</button><br><span style="opacity:.6;font-size:11px">Version 2026.12.03-2230</span></div>
+  <div class="wrap copy">©2026 Boss Radio Networks / BBR Productions, Inc. All rights reserved.<br><button class="btn btn-gold install-btn" type="button" style="margin:16px 0 8px">📲 Get the That Christmas Channel App</button><br><span style="opacity:.6;font-size:11px">Version 2026.12.03-2235</span></div>
 </footer>
 
 <div class="pl-back" id="plBack"></div>
@@ -1153,7 +1155,7 @@ const DAY_CODES={};
       <span class="ad-brand">Name That Artist</span>
       <h3 id="adHead">Who's famous for singing</h3><div class="qz-song">“${esc(it.s)}”?</div>
       <div class="qz-opts">${opts.map(o=>`<button class="qz-opt" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div>
-      <span class="ad-note">Get it right to unlock today's Emporium gift${DISCOUNT.code||DAY_CODES[n]?' and a discount':''}! One guess per day.</span>`);
+      <span class="ad-note">Guess right${DISCOUNT.code||DAY_CODES[n]?' to unlock a discount code, and':','} then see today's Christmas gift idea from our Emporium! One guess per day.</span>`);
     card.querySelectorAll('.qz-opt').forEach(bt=>bt.onclick=()=>{
       const ok=bt.dataset.a===it.a;card.querySelectorAll('.qz-opt').forEach(x=>{x.disabled=true;if(x.dataset.a===it.a)x.classList.add('right')});
       if(!ok)bt.classList.add('wrong');res[n]=ok?'right':'wrong';store.set('advRes',res);
@@ -1162,11 +1164,12 @@ const DAY_CODES={};
   function reward(n){const it=ADV[n-1],b=BR[it.b],ok=res[n]==='right',dc=DAY_CODES[n]||DISCOUNT;
     const disc=ok&&dc.code?`<div class="qz-coupon"><small>🎟️ You unlocked ${esc(dc.text||'a discount')}</small><code id="qzCode">${esc(dc.code)}</code><button class="btn btn-red qz-copy">Copy Code</button><small>Use it at checkout in the Emporium</small></div>`:'';
     shell(n,`<div class="qz-verdict ${ok?'win':'miss'}">${ok?'🎉 You got it!':'❄️ Not quite!'}<small>“${esc(it.s)}” is by <b>${esc(it.a)}</b></small></div>
+      <div class="gift-idea">🎁 Today's Christmas Gift Idea<small>Perfect for someone on your list</small></div>
       <div class="ad-hero"><span class="burst"></span><span class="glow"></span><span class="em">${it.e}</span></div>
       <span class="ad-brand">${b[1]}</span><h3>${esc(it.h)}</h3><div class="ad-name">${esc(it.n)}</div>
       <p class="ad-copy">${esc(it.c)}</p><div class="ad-price">${it.p}</div>${disc}
-      <div class="ad-cta"><a class="btn btn-gold" href="${it.u}" target="_blank" rel="noopener">🎁 Shop It in the Emporium</a></div>
-      <span class="ad-note">${ok?'Come back tomorrow for a new song!':'Better luck tomorrow. A new song unlocks every day!'}</span>`);
+      <div class="ad-cta"><a class="btn btn-gold" href="${it.u}" target="_blank" rel="noopener">🛍️ Shop This Gift Idea</a></div>
+      <span class="ad-note">${ok?'Come back tomorrow for a new song and a new gift idea!':'Better luck tomorrow. A new song and gift idea every day!'}</span>`);
     const cp=card.querySelector('.qz-copy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(dc.code);cp.textContent='✅ Copied!'}catch(e){const r=document.createRange();r.selectNode($('#qzCode'));getSelection().removeAllRanges();getSelection().addRange(r);cp.textContent='Selected, copy it!'}}}
   function burst(){const c=document.createElement('canvas');c.className='qz-confetti';card.appendChild(c);const x=c.getContext('2d'),W=c.width=card.clientWidth,H=c.height=card.clientHeight;
     const ps=[...Array(90)].map((_,i)=>({x:W/2,y:H*.45,vx:(Math.random()-.5)*12,vy:-Math.random()*11-3,r:Math.random()*6+3,c:['#f7c948','#fff','#36d27a','#ff5a6e','#5aa9ff'][i%5],a:Math.random()*6}));
