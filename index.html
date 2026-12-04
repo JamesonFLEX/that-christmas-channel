@@ -38,7 +38,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" as="image" href="assets/logo.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RadioStation","name":"That Christmas Channel","slogan":"The Biggest Hits of Christmas and More!","url":"https://jamesonflex.github.io/that-christmas-channel/","logo":"https://jamesonflex.github.io/that-christmas-channel/assets/logo.jpg","image":"https://jamesonflex.github.io/that-christmas-channel/assets/og-image.jpg","email":"thatchristmaschannel@live365.com","sameAs":["https://www.facebook.com/That-Christmas-Channel-243894509007889/","https://www.instagram.com/thatchristmaschannel/","http://tunein.com/radio/That-Christmas-Channel-s220466"]}
+{"@context":"https://schema.org","@type":"RadioStation","name":"That Christmas Channel","slogan":"The Biggest Hits of Christmas and More!","url":"https://jamesonflex.github.io/that-christmas-channel/","logo":"https://jamesonflex.github.io/that-christmas-channel/assets/logo.jpg","image":"https://jamesonflex.github.io/that-christmas-channel/assets/og-image.jpg","email":"thatchristmaschannel@live365.com","sameAs":["https://www.facebook.com/243894509007889","https://www.instagram.com/thatchristmaschannel/","http://tunein.com/radio/That-Christmas-Channel-s220466"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,6 +286,29 @@ h1,h2,h3{font-family:'Alfa Slab One',serif;font-weight:400;letter-spacing:.5px;l
 .ad-cta{margin-top:12px}
 .ad-note{display:block;margin-top:10px;font-size:12px;color:rgba(255,255,255,.75)}
 
+
+/* FACEBOOK PAGE WIDGET */
+.fb-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+.fb-copy .kick{font-family:Lobster;color:var(--gold);font-size:26px}
+.fb-copy h2{font-size:clamp(30px,4.4vw,50px);color:#fff;margin:4px 0 12px}
+.fb-copy p{color:#d6def7;font-size:17px;max-width:480px}
+.fb-copy .cta-row{margin-top:22px}
+.btn-fb{background:#1877f2;color:#fff;box-shadow:0 8px 24px rgba(24,119,242,.45)}
+.fb-frame{position:relative;justify-self:center;width:100%;max-width:536px;padding:18px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:2px solid rgba(247,201,72,.7);box-shadow:0 25px 60px rgba(0,0,0,.45),0 0 40px rgba(247,201,72,.2)}
+.fb-frame .lights{position:absolute;left:22px;right:22px;top:-9px;height:18px;display:flex;justify-content:space-between;pointer-events:none}
+.fb-frame .lights i{width:10px;height:15px;border-radius:50% 50% 45% 45%;animation:twinkle 1.4s infinite alternate}
+.fb-frame .lights i:nth-child(4n+1){background:#ff3355;box-shadow:0 0 12px #ff3355}
+.fb-frame .lights i:nth-child(4n+2){background:#f7c948;box-shadow:0 0 12px #f7c948;animation-delay:.3s}
+.fb-frame .lights i:nth-child(4n+3){background:#36d27a;box-shadow:0 0 12px #36d27a;animation-delay:.6s}
+.fb-frame .lights i:nth-child(4n){background:#5aa9ff;box-shadow:0 0 12px #5aa9ff;animation-delay:.9s}
+.fb-box{position:relative;border-radius:16px;overflow:hidden;background:#fff;min-height:640px;display:flex;justify-content:center}
+.fb-box iframe{display:block;border:0;overflow:hidden;max-width:100%}
+.fb-load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:#3a4472;font-weight:700;text-align:center;padding:20px}
+.fb-load .sp{width:40px;height:40px;border-radius:50%;border:4px solid #dbe3f5;border-top-color:#1877f2;animation:spin 1s linear infinite}
+.fb-note{text-align:center;font-size:12px;color:#c8d3f5;margin-top:10px}
+.fb-note a{color:var(--gold2);font-weight:700}
+@media (max-width:900px){.fb-wrap{grid-template-columns:1fr;text-align:center}.fb-copy p{margin:0 auto}.fb-copy .cta-row{justify-content:center}.fb-frame{padding:10px;border-radius:22px}}
+
 /* SECTIONS with shaped gradient transitions */
 .sec{position:relative;padding:90px 0 110px}
 .sec .wave{position:absolute;left:0;width:100%;height:110px;display:block;pointer-events:none}
@@ -476,6 +499,7 @@ footer .wave.top{position:absolute;top:-99px;left:0;width:100%;height:100px}
 <header class="nav">
   <a class="brand" href="#top"><img id="navLogo" src="assets/logo-180.jpg" width="46" height="46" alt="That Christmas Channel logo"><span>That<b>Christmas</b>Channel</span></a>
   <ul id="menu">
+    <li><a href="#facebook">Facebook</a></li>
     <li><a href="#countdown">Countdown</a></li>
     <li><a href="#advent">Advent</a></li>
     <li><a href="#tracker">Santa Tracker</a></li>
@@ -515,6 +539,23 @@ footer .wave.top{position:absolute;top:-99px;left:0;width:100%;height:100px}
       <span class="badge"><span class="live-dot"></span>ON AIR</span>
       <div><strong id="onairName">Santa's Helpers</strong><small id="onairSlot">Holiday hits all day</small></div>
       <div class="eq"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-royal" id="facebook">
+  <svg class="wave top" viewBox="0 0 1440 110" preserveAspectRatio="none"><defs><linearGradient id="w10" x1="0" x2="1"><stop offset="0" stop-color="#182a78" stop-opacity=".85"/><stop offset=".5" stop-color="#2a4fd0" stop-opacity=".85"/><stop offset="1" stop-color="#182a78" stop-opacity=".85"/></linearGradient></defs><path fill="url(#w10)" d="M0,60 C180,100 360,100 560,60 C760,20 920,15 1100,50 C1260,82 1360,78 1440,55 L1440,110 L0,110 Z"/></svg>
+  <div class="wrap fb-wrap">
+    <div class="fb-copy reveal">
+      <div class="kick">Join the Christmas crew</div>
+      <h2>Fresh From Our Facebook</h2>
+      <p>Station news, giveaways, host shout-outs and holiday fun, straight from our Facebook page. New posts show up here automatically.</p>
+      <div class="cta-row"><a class="btn btn-fb" href="https://www.facebook.com/243894509007889" target="_blank" rel="noopener">👍 Follow on Facebook</a><a class="btn btn-red" href="https://player.live365.com/a37180?1" data-player><span class="live-dot"></span>Listen Live</a></div>
+    </div>
+    <div class="fb-frame reveal">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="fb-box" id="fbBox"><div class="fb-load" id="fbLoad"><span class="sp"></span>Loading our latest posts…<a class="btn btn-fb" href="https://www.facebook.com/243894509007889" target="_blank" rel="noopener" style="margin-top:8px">Open our Facebook page</a></div></div>
+      <p class="fb-note">Don't see the posts? Some privacy blockers hide Facebook. <a href="https://www.facebook.com/243894509007889" target="_blank" rel="noopener">View the page on Facebook →</a></p>
     </div>
   </div>
 </section>
@@ -654,9 +695,9 @@ footer .wave.top{position:absolute;top:-99px;left:0;width:100%;height:100px}
   <div class="wrap foot">
     <div><h4>That Christmas Channel®</h4><p style="color:#cdd7f7">The Biggest Hits of Christmas and More! 24/7/365, powered by Live365.</p><p style="margin-top:10px;color:#cdd7f7">thatchristmaschannel@live365.com</p></div>
     <div><h4>Listen</h4><a href="https://player.live365.com/a37180?1" data-player>Live365</a><a href="http://tunein.com/radio/That-Christmas-Channel-s220466">TuneIn</a><a href="https://onlineradiobox.com/us/thatchristmaschannel/">International</a><a href="https://thatchristmaschannel.com/news/">News</a><a href="https://thatchristmaschannel.com/about-us/#newsletter">Newsletter</a></div>
-    <div><h4>Follow</h4><a href="https://www.facebook.com/That-Christmas-Channel-243894509007889/">Facebook</a><a href="https://www.instagram.com/thatchristmaschannel/">Instagram</a><a href="https://thatchristmaschannel.com/feedback">Contact</a><a href="https://thatchristmaschannel.com/privacy">Privacy</a><a href="https://thatchristmaschannel.com/privacy-policy-2">Cookies</a></div>
+    <div><h4>Follow</h4><a href="https://www.facebook.com/243894509007889">Facebook</a><a href="https://www.instagram.com/thatchristmaschannel/">Instagram</a><a href="https://thatchristmaschannel.com/feedback">Contact</a><a href="https://thatchristmaschannel.com/privacy">Privacy</a><a href="https://thatchristmaschannel.com/privacy-policy-2">Cookies</a></div>
   </div>
-  <div class="wrap copy">©2026 Boss Radio Networks / BBR Productions, Inc. All rights reserved.<br><button class="btn btn-gold install-btn" type="button" style="margin:16px 0 8px">📲 Get the That Christmas Channel App</button><br><span style="opacity:.6;font-size:11px">Version 2026.12.02-1930</span></div>
+  <div class="wrap copy">©2026 Boss Radio Networks / BBR Productions, Inc. All rights reserved.<br><button class="btn btn-gold install-btn" type="button" style="margin:16px 0 8px">📲 Get the That Christmas Channel App</button><br><span style="opacity:.6;font-size:11px">Version 2026.12.03-2230</span></div>
 </footer>
 
 <div class="pl-back" id="plBack"></div>
@@ -1141,6 +1182,22 @@ const DAY_CODES={};
     if(res[n]){reward(n);return}
     door.classList.add('open');door.classList.remove('today');setTimeout(()=>quiz(n),600)});
   build();
+})();
+
+
+/* ---------- FACEBOOK PAGE WIDGET (live: cover photo, profile photo, latest posts) ---------- */
+(function(){
+  const PAGE='https://www.facebook.com/243894509007889';
+  const box=$('#fbBox');let lastW=0,frame=null;
+  function load(){const w=Math.max(180,Math.min(500,Math.floor(box.clientWidth)));if(Math.abs(w-lastW)<30&&frame)return;lastW=w;
+    const h=isMobile?620:700;
+    const src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent(PAGE)+'&tabs=timeline&width='+w+'&height='+h+'&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&hide_cta=false&lazy=false';
+    if(!frame){frame=document.createElement('iframe');frame.title='That Christmas Channel on Facebook';frame.setAttribute('scrolling','no');frame.setAttribute('allowfullscreen','true');
+      frame.setAttribute('allow','autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');frame.loading='lazy';
+      frame.onload=()=>{const l=$('#fbLoad');if(l)l.remove()};box.appendChild(frame)}
+    frame.width=w;frame.height=h;frame.style.width=w+'px';frame.style.height=h+'px';box.style.minHeight=h+'px';frame.src=src}
+  const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){load();io2.disconnect()}},{rootMargin:'600px'});io2.observe(box);
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(frame)load()},400)});
 })();
 
 /* ---------- HOST BIO POP-UP ---------- */
