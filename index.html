@@ -293,7 +293,7 @@ h1,h2,h3{font-family:'Alfa Slab One',serif;font-weight:400;letter-spacing:.5px;l
 .fb-copy h2{font-size:clamp(30px,4.4vw,50px);color:#fff;margin:4px 0 12px}
 .fb-copy p{color:#d6def7;font-size:17px;max-width:480px}
 .fb-copy .cta-row{margin-top:22px}
-.btn-fb{background:#1877f2;color:#fff;box-shadow:0 8px 24px rgba(24,119,242,.45)}
+.btn-fb{background:#1772e8;color:#fff;box-shadow:0 8px 24px rgba(24,119,242,.45)}
 .fb-frame{position:relative;justify-self:center;width:100%;max-width:536px;padding:18px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:2px solid rgba(247,201,72,.7);box-shadow:0 25px 60px rgba(0,0,0,.45),0 0 40px rgba(247,201,72,.2)}
 .fb-frame .lights{position:absolute;left:22px;right:22px;top:-9px;height:18px;display:flex;justify-content:space-between;pointer-events:none}
 .fb-frame .lights i{width:10px;height:15px;border-radius:50% 50% 45% 45%;animation:twinkle 1.4s infinite alternate}
@@ -492,6 +492,7 @@ footer .wave.top{position:absolute;top:-99px;left:0;width:100%;height:100px}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
+<style>/* accessibility: contrast */.copy>span{color:#8e9bc7!important;opacity:1!important}</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -1350,7 +1351,7 @@ const REQUEST_TO='thatchristmaschannel@live365.com';
   };
   const WHO=[['👨‍👩‍👧','The whole family'],['🥂','Friends & a party'],['🧣','Just me, cozy'],['💼','At work'],['🚗','Out on the road']];
   const SCENE=[['🌲','Trimming the tree'],['🍪','Baking cookies'],['🎁','Wrapping presents'],['❄️','Watching the snow'],['🕺','Ugly sweater party']];
-  const st={vibe:null,who:null,scene:null,song:'',artist:'',ded:'',where:'',first:'',last:'',email:'',list:'Yes'};
+  const st={vibe:null,who:null,scene:null,song:'',artist:'',ded:'',where:'',first:'',last:'',email:'',list:'No'};
   const N=6;let cur=0;
   const stage=$('#fStage'),steps=$('#fSteps');
   for(let i=0;i<N;i++){const o=document.createElement('span');o.className='orn';steps.appendChild(o)}
